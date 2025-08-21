@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Left Menu -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Financial Dashboard</h2>
+            </div>
+            <div class="sidebar-menu">
+                <ul>
+                    <li class="active" data-section="overview">
+                        <i class="fas fa-home"></i>
+                        <span>Overview</span>
+                    </li>
+                    <li data-section="income">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>Income Analysis</span>
+                    </li>
+                    <li data-section="expenses">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Expense Analysis</span>
+                    </li>
+                    <li data-section="transactions">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Transactions</span>
+                    </li>
+                    <li data-section="monthly">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Monthly Analysis</span>
+                    </li>
+                    <li data-section="forecast">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Forecast</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Overview Section -->
+            <div class="content-section active" id="overview">
+                <h1>Financial Overview</h1>
+                <div class="date-range">
+                    <span id="date-period">Aug 2024 - Aug 2025</span>
+                </div>
+                
+                <div class="overview-cards">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Current Balance</h3>
+                            <p class="card-value" id="current-balance">₹0.00</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Average Balance</h3>
+                            <p class="card-value" id="average-balance">₹0.00</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Income</h3>
+                            <p class="card-value" id="total-income">₹0.00</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Expenses</h3>
+                            <p class="card-value" id="total-expenses">₹0.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview-cards">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Transactions</h3>
+                            <p class="card-value" id="total-transactions">0</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Savings</h3>
+                            <p class="card-value" id="total-savings">₹0.00</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Transaction Score</h3>
+                            <p class="card-value" id="transaction-score">0</p>
+                            <p class="card-subtitle" id="score-area">Area: -</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Income/Expense Ratio</h3>
+                            <p class="card-value" id="income-expense-ratio">0.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-card">
+                        <h3>Monthly Income vs Expenses</h3>
+                        <canvas id="monthly-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Income by Category</h3>
+                        <canvas id="income-category-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Income Analysis Section -->
+            <div class="content-section" id="income">
+                <h1>Income Analysis</h1>
+                <div class="chart-container">
+                    <div class="chart-card">
+                        <h3>Income Trends</h3>
+                        <canvas id="income-trend-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Income Distribution</h3>
+                        <canvas id="income-distribution-chart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <h3>Recurring Income Sources</h3>
+                    <table id="recurring-income-table">
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Monthly Average</th>
+                                <th>Consistency</th>
+                                <th>Category</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Recurring income data will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Expense Analysis Section -->
+            <div class="content-section" id="expenses">
+                <h1>Expense Analysis</h1>
+                <div class="chart-container">
+                    <div class="chart-card">
+                        <h3>Expense Trends</h3>
+                        <canvas id="expense-trend-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Expense Distribution</h3>
+                        <canvas id="expense-distribution-chart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <h3>Top Expense Categories</h3>
+                    <table id="expense-category-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Total Amount</th>
+                                <th>Transaction Count</th>
+                                <th>Average Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Expense category data will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Transactions Section -->
+            <div class="content-section" id="transactions">
+                <h1>Transaction History</h1>
+                <div class="transaction-filters">
+                    <select id="transaction-type-filter">
+                        <option value="all">All Transactions</option>
+                        <option value="income">Income Only</option>
+                        <option value="expense">Expenses Only</option>
+                    </select>
+                    <select id="transaction-month-filter">
+                        <option value="all">All Months</option>
+                        <!-- Month options will be inserted here -->
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table id="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Transaction data will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Monthly Analysis Section -->
+            <div class="content-section" id="monthly">
+                <h1>Monthly Analysis</h1>
+                <div class="month-selector">
+                    <select id="month-selector">
+                        <!-- Month options will be inserted here -->
+                    </select>
+                </div>
+                
+                <div class="overview-cards">
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>Monthly Income</h3>
+                            <p class="card-value" id="monthly-income">₹0.00</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>Monthly Expenses</h3>
+                            <p class="card-value" id="monthly-expenses">₹0.00</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>Monthly Savings</h3>
+                            <p class="card-value" id="monthly-savings">₹0.00</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>Saving Ratio</h3>
+                            <p class="card-value" id="monthly-saving-ratio">0.00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-card">
+                        <h3>Monthly Income by Category</h3>
+                        <canvas id="monthly-income-category-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Monthly Expenses by Category</h3>
+                        <canvas id="monthly-expense-category-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forecast Section -->
+            <div class="content-section" id="forecast">
+                <h1>Financial Forecast</h1>
+                <div class="chart-container">
+                    <div class="chart-card full-width">
+                        <h3>3-Month Forecast</h3>
+                        <canvas id="forecast-chart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <h3>Forecast Details</h3>
+                    <table id="forecast-table">
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Expected Income</th>
+                                <th>Expected Expenses</th>
+                                <th>Expected Savings</th>
+                                <th>Expected Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Forecast data will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
